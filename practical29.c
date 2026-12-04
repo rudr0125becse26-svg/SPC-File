@@ -1,44 +1,87 @@
+/*
+Triangle Classification Using Nested if
+Read T test cases. Each test case has three positive integers a, b and c, the sides of a triangle. For each test case, use nested if statements to:
+
+1. First check whether the sides form a valid triangle (the sum of any two sides must be greater than the third side).
+
+2. Only if it is valid, decide whether it is Equilateral (all sides equal), Isosceles (exactly two sides equal) or Scalene (all sides different).
+
+ 
+
+Input Format:
+
+The first line contains an integer T.
+
+Each of the next T lines contains three space-separated integers a, b and c.
+
+ 
+
+Output Format:
+
+For each test case print one line:
+
+Equilateral, Isosceles, Scalene, or Invalid Triangle
+
+ 
+
+Constraints:
+
+1 <= T <= 50
+
+1 <= a, b, c <= 10^4
+
+ 
+
+Sample Input:
+
+4
+
+5 5 5
+
+5 5 8
+
+3 4 5
+
+1 2 3
+
+ 
+
+Sample Output:
+
+Equilateral
+
+Isosceles
+
+Scalene
+
+Invalid Triangle
+
+ 
+
+Explanation:
+
+5 5 5 has all sides equal: Equilateral. 5 5 8 has two equal sides: Isosceles. 3 4 5 has all sides different: Scalene. For 1 2 3, 1 + 2 is not greater than 3, so it is an Invalid Triangle.
+  */
+
 #include <stdio.h>
-
-int main(void)
-{
-    int a[10][10], b[10][10], product[10][10] = {0};
-    int r1, c1, r2, c2, i, j, k;
-
-    printf("Enter rows and columns of first matrix: ");
-    scanf("%d %d", &r1, &c1);
-
-    printf("Enter rows and columns of second matrix: ");
-    scanf("%d %d", &r2, &c2);
-
-    if (c1 != r2) {
-        printf("Matrix multiplication is not possible.\n");
-        return 0;
-    }
-
-    printf("Enter first matrix:\n");
-    for (i = 0; i < r1; i++)
-        for (j = 0; j < c1; j++)
-            scanf("%d", &a[i][j]);
-
-    printf("Enter second matrix:\n");
-    for (i = 0; i < r2; i++)
-        for (j = 0; j < c2; j++)
-            scanf("%d", &b[i][j]);
-
-    for (i = 0; i < r1; i++) {
-        for (j = 0; j < c2; j++) {
-            for (k = 0; k < c1; k++)
-                product[i][j] += a[i][k] * b[k][j];
+int main() {
+    int T, a, b, c, i;
+    scanf("%d", &T);
+    for (i = 1; i <= T; i++) {
+        scanf("%d %d %d", &a, &b, &c);
+        if (a + b > c && a + c > b && b + c > a) {
+            if (a == b && b == c) {
+                printf("Equilateral\n");
+            } else {
+                if (a == b || b == c || a == c) {
+                    printf("Isosceles\n");
+                } else {
+                    printf("Scalene\n");
+                }
+            }
+        } else {
+            printf("Invalid Triangle\n");
         }
     }
-
-    printf("Product matrix:\n");
-    for (i = 0; i < r1; i++) {
-        for (j = 0; j < c2; j++)
-            printf("%d ", product[i][j]);
-        printf("\n");
-    }
-
     return 0;
 }

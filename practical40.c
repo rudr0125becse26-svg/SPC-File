@@ -1,24 +1,63 @@
-int isArmstrong(int n) {
-    int original = n;
-    int digits = 0;
-    int temp = n;
+/*
+Count Vowels, Consonants, Digits and Spaces (Character Array) bookmark_border
+Write a C program that reads a line of text (which may contain spaces) into a character array and counts the number of vowels, consonants, digits and spaces in it. Treat uppercase and lowercase letters the same. Ignore all other characters.
 
-    while (temp > 0) {
-        digits++;
-        temp /= 10;
-    }
+Input Format
 
-    int sum = 0;
-    temp = n;
-    while (temp > 0) {
-        int digit = temp % 10;
-        int power = 1;
-        for (int i = 0; i < digits; i++) {
-            power *= digit;
+A single line of text.
+Output Format
+
+Four lines, exactly in this form:
+Vowels: <count>
+Consonants: <count>
+Digits: <count>
+Spaces: <count>
+Constraints
+
+1 ≤ length of line ≤ 200
+Sample Input
+
+Hello World 2026
+Sample Output
+
+Vowels: 3
+Consonants: 7
+Digits: 4
+Spaces: 2
+  */
+
+#include <stdio.h>
+#include <ctype.h>
+
+int main() {
+    char str[205];
+    int vowels = 0, consonants = 0, digits = 0, spaces = 0;
+
+    if (fgets(str, sizeof(str), stdin) != NULL) {
+        for (int i = 0; str[i] != '\0'; i++) {
+            unsigned char ch = (unsigned char)str[i];
+
+            if (ch == ' ') {
+                spaces++;
+            } else if (isdigit(ch)) {
+                digits++;
+            } else if (isalpha(ch)) {
+                char lower = (char)tolower(ch);
+                if (lower == 'a' || lower == 'e' || lower == 'i' ||
+                    lower == 'o' || lower == 'u') {
+                    vowels++;
+                } else {
+                    consonants++;
+                }
+            }
+            /* Ignore '\n' and any other punctuation/special characters */
         }
-        sum += power;
-        temp /= 10;
     }
 
-    return sum == original;
+    printf("Vowels: %d\n", vowels);
+    printf("Consonants: %d\n", consonants);
+    printf("Digits: %d\n", digits);
+    printf("Spaces: %d\n", spaces);
+
+    return 0;
 }

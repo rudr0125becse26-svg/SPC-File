@@ -1,72 +1,43 @@
+/*
+Left Rotate an Array by K Positions
+Write a C program that reads N integers into an array and an integer K, then prints the array after rotating it to the left by K positions. K may be larger than N.
+
+Input Format
+
+First line: an integer N.
+Second line: N space-separated integers.
+Third line: an integer K.
+Output Format
+
+A single line with the rotated array, elements separated by single spaces.
+Constraints
+
+1 ≤ N ≤ 100
+0 ≤ K ≤ 1000
+-10^4 ≤ element ≤ 10^4
+Sample Input
+
+5
+1 2 3 4 5
+2
+Sample Output
+
+3 4 5 1 2
+Explanation: After one left rotation: 2 3 4 5 1. After two: 3 4 5 1 2.
+  */
+
 #include <stdio.h>
-#include <string.h>
-
-int main(void)
-{
-    char str1[100], str2[100], copy[100];
-    int choice, result;
-
-    do {
-        printf("\n--- STRING FUNCTIONS ---\n");
-        printf("1. strlen\n");
-        printf("2. strcat\n");
-        printf("3. strcpy\n");
-        printf("4. strcmp\n");
-        printf("5. strrev (compiler-specific)\n");
-        printf("0. Exit\n");
-        printf("Enter choice: ");
-        scanf("%d", &choice);
-
-        switch (choice) {
-            case 1:
-                printf("Enter a string: ");
-                scanf("%99s", str1);
-                printf("Length = %zu\n", strlen(str1));
-                break;
-
-            case 2:
-                printf("Enter first string: ");
-                scanf("%49s", str1);
-                printf("Enter second string: ");
-                scanf("%49s", str2);
-                strcat(str1, str2);
-                printf("After concatenation: %s\n", str1);
-                break;
-
-            case 3:
-                printf("Enter a string: ");
-                scanf("%99s", str1);
-                strcpy(copy, str1);
-                printf("Copied string: %s\n", copy);
-                break;
-
-            case 4:
-                printf("Enter first string: ");
-                scanf("%99s", str1);
-                printf("Enter second string: ");
-                scanf("%99s", str2);
-                result = strcmp(str1, str2);
-                if (result == 0)
-                    printf("Strings are equal.\n");
-                else if (result < 0)
-                    printf("First string comes before second.\n");
-                else
-                    printf("First string comes after second.\n");
-                break;
-
-            case 5:
-                printf("strrev() is not part of standard C.\n");
-                printf("Use the manual reverse program below if required.\n");
-                break;
-
-            case 0:
-                printf("Exiting...\n");
-                break;
-
-            default:
-                printf("Invalid choice.\n");
-        }
-    } while (choice != 0);
-
+int main() {
+    int N;
+    scanf("%d", &N);
+    int arr[N];
+    for (int i = 0; i < N; i++) {
+        scanf("%d", &arr[i]);
+    }
+    int K;
+    scanf("%d", &K);
+    for (int i = 0; i < N; i++) {
+        printf("%d ", arr[(i + K) % N]);
+    }
     return 0;
 }

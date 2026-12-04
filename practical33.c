@@ -1,23 +1,67 @@
+/*
+Swap Two Numbers Without a Third Variable bookmark_border
+Read two integers a and b. Swap their values using only the arithmetic operators + and - (do not use a third variable). Print the values before and after swapping.
+
+ 
+
+Input Format:
+
+A single line containing two space-separated integers a and b.
+
+ 
+
+Output Format:
+
+Print two lines:
+
+Before: a = <a>, b = <b>
+
+After: a = <a>, b = <b>
+
+ 
+
+Constraints:
+
+-10^6 <= a, b <= 10^6
+
+ 
+
+Sample Input:
+
+5 9
+
+ 
+
+Sample Output:
+
+Before: a = 5, b = 9
+
+After: a = 9, b = 5
+
+ 
+
+Explanation:
+
+a = 5 + 9 = 14, then b = 14 - 9 = 5, then a = 14 - 5 = 9. The values are now swapped: a = 9 and b = 5.
+  */
+
 #include <stdio.h>
 
-struct Complex {
-    float real;
-    float imaginary;
-};
+int main() {
+    int a, b;
 
-int main(void)
-{
-    struct Complex c1, c2, sum;
+    if (scanf("%d %d", &a, &b) != 2) {
+        return 0;
+    }
 
-    printf("Enter real and imaginary parts of first number: ");
-    scanf("%f %f", &c1.real, &c1.imaginary);
+    printf("Before: a = %d, b = %d\n", a, b);
 
-    printf("Enter real and imaginary parts of second number: ");
-    scanf("%f %f", &c2.real, &c2.imaginary);
+    // Swap using only + and -
+    a = a + b;
+    b = a - b;
+    a = a - b;
 
-    sum.real = c1.real + c2.real;
-    sum.imaginary = c1.imaginary + c2.imaginary;
+    printf("After: a = %d, b = %d\n", a, b);
 
-    printf("Sum = %.2f + (%.2f)i\n", sum.real, sum.imaginary);
     return 0;
 }

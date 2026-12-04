@@ -1,33 +1,67 @@
+/*
+Digital Root Using do-while Loop
+The digital root of a number is found by repeatedly adding its digits until a single-digit number remains. Read a non-negative integer n and use a do-while loop to compute the digital root. Also print how many rounds of digit-summing were performed. If n is already a single digit, at least one round is still performed (because a do-while loop runs at least once).
+
+ 
+
+Input Format:
+
+A single non-negative integer n.
+
+ 
+
+Output Format:
+
+Print two lines:
+
+Digital Root = <value>
+
+Rounds = <count>
+
+ 
+
+Constraints:
+
+0 <= n <= 10^18
+
+ 
+
+Sample Input:
+
+9875
+
+ 
+
+Sample Output:
+
+Digital Root = 2
+
+Rounds = 3
+
+ 
+
+Explanation:
+
+Round 1: 9+8+7+5 = 29. Round 2: 2+9 = 11. Round 3: 1+1 = 2. The result 2 is a single digit, so the digital root is 2 after 3 rounds.
+
+
+  */
+
 #include <stdio.h>
-
-int isPrime(int n)
-{
-    int i;
-
-    if (n < 2)
-        return 0;
-
-    for (i = 2; i * i <= n; i++) {
-        if (n % i == 0)
-            return 0;
-    }
-
-    return 1;
-}
-
-int main(void)
-{
-    int start, end, i;
-
-    printf("Enter starting and ending values: ");
-    scanf("%d %d", &start, &end);
-
-    printf("Prime numbers: ");
-    for (i = start; i <= end; i++) {
-        if (isPrime(i))
-            printf("%d ", i);
-    }
-
-    printf("\n");
+int main() {
+    long long n;
+    int sum, rounds = 0;
+    scanf("%llu", &n);
+    do {
+        sum = 0;
+        while (n > 0) {
+            sum += n % 10;
+            n /= 10;
+        }
+        n = sum;
+        rounds++;
+    } while (n >= 10);
+    printf("Digital Root = %llu\n", n);
+    printf("Rounds = %d\n", rounds);
     return 0;
 }

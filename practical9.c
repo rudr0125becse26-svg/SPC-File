@@ -1,31 +1,79 @@
+/*
+Clockwise Spiral Number Matrix bookmark_border
+Problem Statement
+A matrix processing system requires integers to be arranged in a clockwise spiral order.
+
+Write a C program that accepts a positive integer N and generates an N × N matrix containing consecutive integers from 1 to N².
+
+The matrix must be filled according to the following rules:
+
+Start from the top-left position with the number 1.
+Move from left to right along the topmost available row.
+Move downward along the rightmost available column.
+Move from right to left along the bottommost available row.
+Move upward along the leftmost available column.
+Continue filling the remaining inner layers until all positions are occupied.
+Each row must contain exactly N integers separated by a single space. Do not print leading or trailing spaces.
+
+Input Format
+A single positive integer N.
+
+Output Format
+Print an N × N matrix containing integers from 1 to N² arranged in clockwise spiral order.
+
+Constraints
+1 ≤ N ≤ 20
+  */
+
 #include <stdio.h>
-#include <math.h>
 
-int main(void)
-{
-    double u, a, t, s;
-    double b, c, p, T, H;
+int main(void) {
+    int n;
+    if (scanf("%d", &n) != 1 || n <= 0) {
+        return 0;
+    }
 
-    printf("Enter u, a and t: ");
-    scanf("%lf %lf %lf", &u, &a, &t);
+    int matrix[25][25];
+    int top = 0, bottom = n - 1;
+    int left = 0, right = n - 1;
+    int current = 1;
+    int target = n * n;
 
-    printf("Enter b, c and p: ");
-    scanf("%lf %lf %lf", &b, &c, &p);
+    while (top <= bottom && left <= right && current <= target) {
+        for (int col = left; col <= right && current <= target; col++) {
+            matrix[top][col] = current++;
+        }
+        top++;
 
-    /* (i) v = u + at */
-    printf("v = %.2lf\n", u + a * t);
+        for (int row = top; row <= bottom && current <= target; row++) {
+            matrix[row][right] = current++;
+        }
+        right--;
 
-    /* (ii) s = ut + 1/2 at^2 */
-    s = u * t + 0.5 * a * t * t;
-    printf("s = %.2lf\n", s);
+        if (top <= bottom) {
+            for (int col = right; col >= left && current <= target; col--) {
+                matrix[bottom][col] = current++;
+            }
+            bottom--;
+        }
 
-    /* (iii) Interpreted from the scan as T = 2a + sqrt(b) + 9c */
-    T = 2 * a + sqrt(b) + 9 * c;
-    printf("T = %.2lf\n", T);
+        if (left <= right) {
+            for (int row = bottom; row >= top && current <= target; row--) {
+                matrix[row][left] = current++;
+            }
+            left++;
+        }
+    }
 
-    /* (iv) Interpreted from the scan as H = sqrt(b^2 + p^2) */
-    H = sqrt(b * b + p * p);
-    printf("H = %.2lf\n", H);
+    for (int row = 0; row < n; row++) {
+        for (int col = 0; col < n; col++) {
+            if (col > 0) {
+                printf(" ");
+            }
+            printf("%d", matrix[row][col]);
+        }
+        printf("\n");
+    }
 
     return 0;
 }

@@ -1,18 +1,51 @@
+/*
+Reverse Each Word of a Sentence
+Write a C program that reads a sentence into a character array and reverses each word in place, keeping the words in their original order. Words are separated by single spaces.
+
+Input Format
+
+A single line containing a sentence. Words are separated by exactly one space, with no leading or trailing spaces.
+Output Format
+
+The sentence with every word reversed.
+Constraints
+
+1 ≤ length of sentence ≤ 200
+Sample Input
+
+Hello World
+Sample Output
+
+olleH dlroW
+*/
+
 #include <stdio.h>
-
+#include <string.h>
+void reverse(char str[], int start, int end) {
+    while (start < end) {
+        char temp = str[start];
+        str[start] = str[end];
+        str[end] = temp;
+        start++;
+        end--;
+    }
+}
 int main() {
-    int n;
-
-    // Read integer N (0 to 255)
-    if (scanf("%d", &n) != 1) {
-        return 1;
+    char str[205];
+    if (fgets(str, sizeof(str), stdin) != NULL) {
+        int len = strlen(str);
+        if (len > 0 && str[len - 1] == '\n') {
+            str[len - 1] = '\0';
+            len--;
+        }
+        int start = 0;
+        for (int i = 0; i <= len; i++) {
+            if (str[i] == ' ' || str[i] == '\0') {
+                reverse(str, start, i - 1);
+                start = i + 1;
+            }
+        }
+        printf("%s\n", str);
     }
-
-    // Iterate from the most significant bit (bit 7) down to the least significant bit (bit 0)
-    for (int i = 7; i >= 0; i--) {
-        printf("%d", (n >> i) & 1);
-    }
-    printf("\n");
-
     return 0;
 }

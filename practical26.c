@@ -1,31 +1,81 @@
+/*Sum, Count and Maximum Until Zero
+Read integers one at a time until a 0 is entered. The 0 is only a stop signal and is not part of the data. Using a do-while loop, find the count of numbers entered (excluding 0), their sum, and the maximum value. If the very first number is 0, there is no data.
+
+ 
+
+Input Format:
+
+A sequence of integers separated by spaces, ending with 0.
+
+ 
+
+Output Format:
+
+If at least one non-zero number was entered, print three lines:
+
+Count = <count>
+
+Sum = <sum>
+
+Max = <maximum>
+
+If the first number is 0, print:
+
+No numbers entered
+
+ 
+
+Constraints:
+
+Each number is between -10^6 and 10^6
+
+At most 1000 numbers before the 0
+
+ 
+
+Sample Input:
+
+4 9 -2 7 0
+
+ 
+
+Sample Output:
+
+Count = 4
+
+Sum = 18
+
+Max = 9
+
+ 
+
+Explanation:
+
+The numbers before 0 are 4, 9, -2 and 7. There are 4 of them, their sum is 18, and the largest is 9.
+*/
+
 #include <stdio.h>
-
-int main(void)
-{
-    int marks[5], i, total = 0, highest, lowest;
-    float average;
-
-    for (i = 0; i < 5; i++) {
-        printf("Enter marks of student %d: ", i + 1);
-        scanf("%d", &marks[i]);
-        total += marks[i];
+int main() {
+    int n, count = 0;
+    int sum = 0, max;
+    do {
+        scanf("%d", &n);
+        if (n != 0) {
+            if (count == 0) {
+                max = n;
+            } else if (n > max) {
+                max = n;
+            }
+            sum += n;
+            count++;
+        }
+    } while (n != 0);
+    if (count == 0) {
+        printf("No numbers entered\n");
+    } else {
+        printf("Count = %d\n", count);
+        printf("Sum = %d\n", sum);
+        printf("Max = %d\n", max);
     }
-
-    highest = lowest = marks[0];
-
-    for (i = 1; i < 5; i++) {
-        if (marks[i] > highest)
-            highest = marks[i];
-        if (marks[i] < lowest)
-            lowest = marks[i];
-    }
-
-    average = total / 5.0f;
-
-    printf("Total = %d\n", total);
-    printf("Average = %.2f\n", average);
-    printf("Highest = %d\n", highest);
-    printf("Lowest = %d\n", lowest);
-
     return 0;
 }

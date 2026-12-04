@@ -1,33 +1,57 @@
+/*
+Hollow Diamond Using Numbers bookmark_border
+Problem Statement
+A pattern generator must display a hollow diamond using digits instead of stars.
+
+Write a C program that accepts an integer N and prints a diamond of 2N - 1 rows.
+
+Each row has a fixed width of 2N - 1 characters. The diamond must follow these rules:
+
+The top and bottom rows contain only the digit 1.
+The upper half increases the boundary digit from 1 to N.
+The lower half decreases the boundary digit from N - 1 to 1.
+Only the two boundary positions of each row contain digits.
+All other positions must contain the character 0.
+The use of 0 instead of blank spaces makes the pattern unambiguous for automatic evaluation.
+
+Input Format
+A single integer N.
+
+Output Format
+Print 2N - 1 rows, each containing exactly 2N - 1 digits.
+
+Constraints
+2 ≤ N ≤ 9
+  */
+
 #include <stdio.h>
+#include <stdlib.h>
 
-int main(void)
-{
-    int a = 10, b = 3;
-    int x = 5;
+int main(void) {
+    int n;
+    if (scanf("%d", &n) != 1) {
+        return 0;
+    }
 
-    printf("a + b = %d\n", a + b);
-    printf("a - b = %d\n", a - b);
-    printf("a * b = %d\n", a * b);
-    printf("a / b = %d\n", a / b);
-    printf("a %% b = %d\n", a % b);
+    int total_rows = 2 * n - 1;
+    int total_cols = 2 * n - 1;
 
-    printf("a > b = %d\n", a > b);
-    printf("a == b = %d\n", a == b);
-    printf("(a > b) && (b > 0) = %d\n", (a > b) && (b > 0));
-    printf("(a < b) || (b > 0) = %d\n", (a < b) || (b > 0));
+    for (int r = 1; r <= total_rows; r++) {
+        int dist_from_mid = abs(r - n);
+        int digit = n - dist_from_mid;
+        int offset = (n - 1) - dist_from_mid;
+        int left_col = n - offset;
+        int right_col = n + offset;
 
-    x += 2;
-    printf("After x += 2: %d\n", x);
-    x++;
-    printf("After x++: %d\n", x);
-    x--;
-    printf("After x--: %d\n", x);
-
-    printf("a & b = %d\n", a & b);
-    printf("a | b = %d\n", a | b);
-    printf("a ^ b = %d\n", a ^ b);
-    printf("a << 1 = %d\n", a << 1);
-    printf("a >> 1 = %d\n", a >> 1);
+        for (int c = 1; c <= total_cols; c++) {
+            if (c == left_col || c == right_col) {
+                printf("%d", digit);
+            } else {
+                printf("0");
+            }
+        }
+        printf("\n");
+    }
 
     return 0;
 }

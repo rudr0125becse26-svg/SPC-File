@@ -1,27 +1,65 @@
+/*
+Even/Odd and Divisible by 5 Using Ternary Operator
+Read an integer n. Without using if-else, use the conditional operator ?: to print whether n is Even or Odd. Then, using the logical AND operator with the ternary operator, print whether n is divisible by both 2 and 5.
+
+ 
+
+Input Format:
+
+A single integer n.
+
+ 
+
+Output Format:
+
+Print two lines:
+
+<Even or Odd>
+
+<Divisible by 2 and 5 or Not divisible by both>
+
+ 
+
+Constraints:
+
+-10^9 <= n <= 10^9
+
+ 
+
+Sample Input:
+
+40
+
+ 
+
+Sample Output:
+
+Even
+
+Divisible by 2 and 5
+
+ 
+
+Explanation:
+
+40 % 2 is 0, so 40 is Even. 40 % 2 == 0 and 40 % 5 == 0 are both true, so it is divisible by 2 and 5.
+
+
+  */
+
 #include <stdio.h>
-
-long long factorial(int n)
+/* Include other headers as needed */
+int main()
 {
-    int i;
-    long long result = 1;
-
-    for (i = 1; i <= n; i++)
-        result = result * i;
-
-    return result;
-}
-
-int main(void)
-{
-    int n;
-
-    printf("Enter a non-negative integer: ");
-    scanf("%d", &n);
-
-    if (n < 0)
-        printf("Factorial is not defined for negative integers.\n");
-    else
-        printf("%d! = %lld\n", n, factorial(n));
-
+    int num;
+    scanf("%d",&num);
+    (num%2==0)?
+        printf("Even\n")
+    :
+    printf("Odd\n");
+    (num%5==0 && num%2==0)?
+        printf("Divisible by 2 and 5")
+    :
+    printf("Not divisible by both");
     return 0;
 }

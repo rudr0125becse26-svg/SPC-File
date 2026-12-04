@@ -1,28 +1,86 @@
+/*
+Pass or Fail for N Students
+Read the number of students N and then the marks of each student. Using a for loop with an if-else statement, print PASS if a student's marks are 40 or more, otherwise print FAIL. At the end, print how many students passed and how many failed.
+
+ 
+
+Input Format:
+
+The first line contains an integer N.
+
+The second line contains N space-separated integers, the marks of the students.
+
+ 
+
+Output Format:
+
+Print N lines in the format:
+
+Student <i>: <PASS or FAIL>
+
+Then print two lines:
+
+Passed = <count>
+
+Failed = <count>
+
+ 
+
+Constraints:
+
+1 <= N <= 100
+
+0 <= marks <= 100
+
+ 
+
+Sample Input:
+
+5
+
+78 35 40 92 12
+
+ 
+
+Sample Output:
+
+Student 1: PASS
+
+Student 2: FAIL
+
+Student 3: PASS
+
+Student 4: PASS
+
+Student 5: FAIL
+
+Passed = 3
+
+Failed = 2
+
+ 
+
+Explanation:
+
+Students 1, 3 and 4 have 40 or more marks, so they pass. Students 2 and 5 have less than 40, so they fail. That gives 3 passed and 2 failed.
+*/
+
 #include <stdio.h>
-
-int main(void)
-{
-    int a[10][10], transpose[10][10];
-    int rows, cols, i, j;
-
-    printf("Enter rows and columns: ");
-    scanf("%d %d", &rows, &cols);
-
-    printf("Enter matrix elements:\n");
-    for (i = 0; i < rows; i++)
-        for (j = 0; j < cols; j++)
-            scanf("%d", &a[i][j]);
-
-    for (i = 0; i < rows; i++)
-        for (j = 0; j < cols; j++)
-            transpose[j][i] = a[i][j];
-
-    printf("Transpose:\n");
-    for (i = 0; i < cols; i++) {
-        for (j = 0; j < rows; j++)
-            printf("%d ", transpose[i][j]);
-        printf("\n");
+int main() {
+    int N, marks, i;
+    int passed = 0, failed = 0;
+    scanf("%d", &N);
+    for (i = 1; i <= N; i++) {
+        scanf("%d", &marks);
+        if (marks >= 40) {
+            printf("Student %d: PASS\n", i);
+            passed++;
+        } else {
+            printf("Student %d: FAIL\n", i);
+            failed++;
+        }
     }
-
+    printf("Passed = %d\n", passed);
+    printf("Failed = %d\n", failed);
     return 0;
 }

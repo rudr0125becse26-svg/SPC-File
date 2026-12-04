@@ -1,27 +1,56 @@
+/*
+Print a Continuous Number Triangle Pattern
+Write a C program that accepts an integer N and prints a triangular number pattern using consecutive natural numbers starting from 1.
+
+The pattern must follow these rules:
+
+The pattern contains exactly N rows.
+The first row contains one number, the second row contains two numbers, the third row contains three numbers, and so on.
+Numbers must be printed in increasing order, continuing from the previous row.
+Numbers must be printed without spaces between them.
+Each row must appear on a new line.
+For example, if N = 4, the output should be:
+
+1
+23
+456
+78910
+2. Input Format
+A single integer N, representing the number of rows.
+
+3. Output Format
+Print N rows of a continuous number triangle pattern.
+
+4. Constraints
+1 ≤ N ≤ 20
+
+5. Sample Input and Output
+Sample Test Case 1
+
+Input:
+
+3
+Output:
+
+1
+23
+456
+*/
+
 #include <stdio.h>
-
-int main(void)
+/* Include other headers as needed */
+int main()
 {
-    int a = 10, b = 3;
-    float x = 10.0f;
-    char ch = 'A';
-    short int small = 12;
-    long int large = 123456L;
-    unsigned int positive = 25;
-
-    printf("int size = %zu bytes\n", sizeof(int));
-    printf("float size = %zu bytes\n", sizeof(float));
-    printf("char size = %zu byte\n", sizeof(char));
-    printf("short int size = %zu bytes\n", sizeof(small));
-    printf("long int size = %zu bytes\n", sizeof(large));
-    printf("unsigned int size = %zu bytes\n", sizeof(positive));
-
-    printf("Addition = %d\n", a + b);
-    printf("Subtraction = %d\n", a - b);
-    printf("Multiplication = %d\n", a * b);
-    printf("Integer division = %d\n", a / b);
-    printf("Remainder = %d\n", a % b);
-    printf("Float division = %.2f\n", x / b);
-
+    int n;
+    if (scanf("%d", &n) != 1) return 0;
+    int current_num = 1;
+    for (int i = 1; i <= n; i++) {
+        for (int j = 1; j <= i; j++) {
+            printf("%d", current_num);
+            current_num++;
+        }
+        printf("\n");
+    }
+    /* Enter your code here. Read input from STDIN. Print output to STDOUT */
     return 0;
 }
